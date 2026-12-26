@@ -1,0 +1,10 @@
+{
+  "name": "ncino-loan-copilot-agent",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Microsoft 365 Copilot declarative agent package for nCino loan reads through Salesforce Hosted MCP",
+  "scripts": {
+    "package": "node ./scripts/package.mjs",
+    "icons": "node ./scripts/generate-icons.mjs"
+  }
+}

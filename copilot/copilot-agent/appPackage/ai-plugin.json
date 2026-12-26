@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "NcinoLoanMcp",
+  "name_for_human": "nCino loans",
+  "description_for_human": "Read nCino loan status, booked loans, and borrower loan lists from the Salesforce org.",
+  "description_for_model": "Use the Salesforce SObject Reads MCP tools to read GB Bank nCino loans on LLC_BI__Loan__c. Call getObjectSchema for LLC_BI__Loan__c before writing SOQL if field names are uncertain. Call soqlQuery for loan status, booked loans, and borrower searches. Call find when the officer gives a borrower or business name and the object is unclear. Tools are read-only. Always include a WHERE clause and a LIMIT of 25 or fewer.",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "REPLACE_WITH_OAUTH_AUTH_CONFIG_ID"
+      },
+      "spec": {
+        "url": "https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads"
+      },
+      "run_for_functions": ["*"]
+    }
+  ]
+}
